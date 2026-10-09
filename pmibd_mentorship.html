@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Page Not Found — PMI Bangladesh Chapter</title>
+
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="https://PMIbdchapter.org/PMIbd_brand.svg"
+    />
+    <link
+      rel="shortcut icon"
+      type="image/svg+xml"
+      href="https://PMIbdchapter.org/PMIbd_brand.svg"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://PMIbdchapter.org/assets/frontend/css/style.css"
+    />
+
+    <style>
+      :root {
+        --e404-purple: #7c3aed;
+        --e404-purple-soft: #ede9fe;
+        --e404-orange: #f59e0b;
+        --e404-text: #1c2b46;
+        --e404-soft: #6b7280;
+        --e404-bg: linear-gradient(180deg, #fafbff 0%, #f3f4f9 100%);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family:
+          "Inter",
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          Roboto,
+          system-ui,
+          sans-serif;
+        color: var(--e404-text);
+        background: var(--e404-bg);
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+      .e404-header {
+        padding: 1.25rem 1.5rem;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        background: #fff;
+      }
+      .e404-header__inner {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .e404-header__brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.6rem;
+        text-decoration: none;
+        color: var(--e404-text);
+      }
+      .e404-header__brand img {
+        height: 40px;
+        width: auto;
+        display: block;
+      }
+      .e404-header__home {
+        color: var(--e404-soft);
+        text-decoration: none;
+        font-size: 0.9375rem;
+        font-weight: 500;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        transition: color 0.15s ease;
+      }
+      .e404-header__home:hover {
+        color: var(--e404-purple);
+      }
+
+      .e404-main {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 3rem 1.5rem;
+      }
+      .e404-card {
+        max-width: 720px;
+        width: 100%;
+        text-align: center;
+      }
+      .e404-illustration {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 1.5rem;
+      }
+      .e404-number {
+        font-size: clamp(8rem, 22vw, 14rem);
+        line-height: 1;
+        font-weight: 800;
+        letter-spacing: -0.04em;
+        background: linear-gradient(
+          135deg,
+          var(--e404-purple) 0%,
+          #b794f4 50%,
+          var(--e404-orange) 100%
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin: 0;
+        position: relative;
+      }
+      .e404-icon-bubble {
+        position: absolute;
+        width: 4.5rem;
+        height: 4.5rem;
+        background: #fff;
+        border-radius: 50%;
+        box-shadow: 0 12px 32px rgba(124, 58, 237, 0.18);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.75rem;
+        color: var(--e404-purple);
+      }
+      .e404-icon-bubble.top-left {
+        top: 8%;
+        left: -1rem;
+      }
+      .e404-icon-bubble.top-right {
+        top: 18%;
+        right: -1.5rem;
+        color: var(--e404-orange);
+        box-shadow: 0 12px 32px rgba(245, 158, 11, 0.22);
+      }
+      .e404-icon-bubble.bottom {
+        bottom: -1.25rem;
+        right: 30%;
+        width: 3.25rem;
+        height: 3.25rem;
+        font-size: 1.25rem;
+      }
+
+      .e404-heading {
+        font-size: clamp(1.5rem, 4vw, 2rem);
+        font-weight: 700;
+        margin: 0.5rem 0 0.75rem;
+        line-height: 1.25;
+      }
+      .e404-subtitle {
+        font-size: 1rem;
+        color: var(--e404-soft);
+        max-width: 520px;
+        margin: 0 auto 2rem;
+        line-height: 1.6;
+      }
+
+      .e404-actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.75rem;
+        margin-bottom: 2.5rem;
+      }
+      .e404-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.75rem 1.25rem;
+        border-radius: 999px;
+        font-weight: 600;
+        font-size: 0.9375rem;
+        text-decoration: none;
+        transition:
+          transform 0.15s ease,
+          box-shadow 0.15s ease,
+          background 0.15s ease;
+        border: none;
+        cursor: pointer;
+        line-height: 1.2;
+      }
+      .e404-btn--primary {
+        background: var(--e404-purple);
+        color: #fff;
+        box-shadow: 0 6px 16px rgba(124, 58, 237, 0.28);
+      }
+      .e404-btn--primary:hover {
+        background: #6d28d9;
+        transform: translateY(-1px);
+        box-shadow: 0 10px 22px rgba(124, 58, 237, 0.34);
+      }
+      .e404-btn--secondary {
+        background: #fff;
+        color: var(--e404-text);
+        border: 1px solid #e5e9f2;
+      }
+      .e404-btn--secondary:hover {
+        border-color: var(--e404-purple);
+        color: var(--e404-purple);
+        transform: translateY(-1px);
+      }
+
+      .e404-quick {
+        text-align: left;
+        background: #fff;
+        border: 1px solid #e5e9f2;
+        border-radius: 12px;
+        padding: 1.25rem 1.5rem;
+        box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+      }
+      .e404-quick__title {
+        font-size: 0.8125rem;
+        font-weight: 600;
+        color: var(--e404-soft);
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        margin: 0 0 0.75rem;
+      }
+      .e404-quick__grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 0.75rem;
+      }
+      .e404-quick__link {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.65rem 0.85rem;
+        border-radius: 8px;
+        text-decoration: none;
+        color: var(--e404-text);
+        transition:
+          background 0.15s ease,
+          transform 0.15s ease;
+      }
+      .e404-quick__link:hover {
+        background: var(--e404-purple-soft);
+        transform: translateX(2px);
+      }
+      .e404-quick__link i {
+        width: 2rem;
+        height: 2rem;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--e404-purple-soft);
+        color: var(--e404-purple);
+        border-radius: 8px;
+        font-size: 1rem;
+        flex-shrink: 0;
+      }
+      .e404-quick__link span {
+        font-size: 0.9375rem;
+        font-weight: 500;
+      }
+
+      .e404-footer {
+        text-align: center;
+        padding: 1.5rem;
+        color: var(--e404-soft);
+        font-size: 0.8125rem;
+        border-top: 1px solid rgba(0, 0, 0, 0.05);
+      }
+      .e404-footer a {
+        color: var(--e404-purple);
+        text-decoration: none;
+        font-weight: 500;
+      }
+      .e404-footer a:hover {
+        text-decoration: underline;
+      }
+
+      @media (max-width: 575px) {
+        .e404-icon-bubble.top-left,
+        .e404-icon-bubble.top-right {
+          display: none;
+        }
+        .e404-actions .e404-btn {
+          width: 100%;
+          justify-content: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="e404-header">
+      <div class="e404-header__inner">
+        <a
+          href="https://PMIbdchapter.org"
+          class="e404-header__brand"
+          aria-label="PMI Bangladesh Chapter home"
+        >
+          <img
+            src="https://PMIbdchapter.org/PMIbd_brand.svg"
+            alt="PMI Bangladesh Chapter"
+          />
+        </a>
+        <a href="https://PMIbdchapter.org" class="e404-header__home">
+          <i class="bi bi-house-door"></i>
+          <span>Back to home</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="e404-main">
+      <div class="e404-card">
+        <div class="e404-illustration">
+          <h1 class="e404-number">404</h1>
+          <span class="e404-icon-bubble top-left"
+            ><i class="bi bi-compass"></i
+          ></span>
+          <span class="e404-icon-bubble top-right"
+            ><i class="bi bi-lightbulb"></i
+          ></span>
+          <span class="e404-icon-bubble bottom"
+            ><i class="bi bi-search"></i
+          ></span>
+        </div>
+
+        <h2 class="e404-heading">We couldn't find that page</h2>
+        <p class="e404-subtitle">
+          The link may be broken, the page may have been moved, or it's no
+          longer available. Try one of the helpful links below — or head back to
+          the homepage to start fresh.
+        </p>
+
+        <div class="e404-actions">
+          <a
+            href="https://PMIbdchapter.org"
+            class="e404-btn e404-btn--primary"
+          >
+            <i class="bi bi-house-door-fill"></i>
+            <span>Go to homepage</span>
+          </a>
+          <a
+            href="https://PMIbdchapter.org/contact"
+            class="e404-btn e404-btn--secondary"
+          >
+            <i class="bi bi-envelope"></i>
+            <span>Contact us</span>
+          </a>
+        </div>
+
+        <div class="e404-quick">
+          <p class="e404-quick__title">Or try one of these</p>
+          <div class="e404-quick__grid">
+            <a href="https://PMIbdchapter.org/about" class="e404-quick__link">
+              <i class="bi bi-info-circle"></i>
+              <span>About PMI Bangladesh</span>
+            </a>
+            <a href="https://PMIbdchapter.org/board" class="e404-quick__link">
+              <i class="bi bi-people"></i>
+              <span>Board of Directors</span>
+            </a>
+            <a
+              href="https://PMIbdchapter.org/why-join"
+              class="e404-quick__link"
+            >
+              <i class="bi bi-stars"></i>
+              <span>Why Join the Chapter</span>
+            </a>
+            <a
+              href="https://PMIbdchapter.org/volunteer"
+              class="e404-quick__link"
+            >
+              <i class="bi bi-hand-thumbs-up"></i>
+              <span>Volunteer with us</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="e404-footer">
+      © 2026 PMI Bangladesh Chapter. Need help?
+      <a href="https://PMIbdchapter.org/contact">Get in touch</a>.
+    </footer>
+  </body>
+</html>

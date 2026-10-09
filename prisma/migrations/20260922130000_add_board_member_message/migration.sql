@@ -1,0 +1,2 @@
+ALTER TABLE "BoardMember"
+ADD COLUMN IF NOT EXISTS "message" TEXT;

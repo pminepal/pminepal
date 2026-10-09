@@ -1,0 +1,226 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model AdminUser {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  password  String
+  name      String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Event {
+  id            String              @id @default(cuid())
+  title         String
+  description   String
+  date          DateTime
+  location      String
+  price         Float               @default(0)
+  imageUrl      String?
+  isPublished   Boolean             @default(true)
+  createdAt     DateTime            @default(now())
+  updatedAt     DateTime            @updatedAt
+  registrations EventRegistration[]
+}
+
+model EventRegistration {
+  id            String   @id @default(cuid())
+  eventId       String
+  event         Event    @relation(fields: [eventId], references: [id])
+  name          String
+  email         String
+  phone         String?
+  paymentReference String?
+  paymentStatus String   @default("PENDING") // PENDING, SUCCESS, FAILURE
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model Course {
+  id          String   @id @default(cuid())
+  title       String
+  description String
+  instructor  String
+  duration    String
+  price       Float    @default(0)
+  imageUrl    String?
+  isPublished Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  enrollments CourseEnrollment[]
+}
+
+model BoardMember {
+  id                String   @id @default(cuid())
+  name              String
+  role              String
+  bio               String?
+  message           String?
+  imageUrl          String?
+  email             String?
+  linkedinUrl       String?
+  expertise         String?
+  yearsOfExperience String?
+  certifications    String?
+  order             Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model GalleryImage {
+  id        String   @id @default(cuid())
+  url       String
+  caption   String?
+  createdAt DateTime @default(now())
+}
+
+model ContactMessage {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  message   String
+  isRead    Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+
+model SurveyResponse {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  answers   Json
+  createdAt DateTime @default(now())
+}
+
+model SurveyField {
+  id        String   @id @default(cuid())
+  label     String
+  fieldKey  String   @unique
+  type      String   @default("text")
+  options   Json?
+  required  Boolean  @default(false)
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model RecycleBinItem {
+  id        String   @id @default(cuid())
+  entity    String
+  recordId  String
+  data      Json
+  deletedAt DateTime @default(now())
+}
+
+model News {
+  id          String   @id @default(cuid())
+  title       String
+  content     String
+  imageUrl    String?
+  isPublished Boolean  @default(true)
+  publishedAt DateTime @default(now())
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model VolunteerRole {
+  id           String   @id @default(cuid())
+  title        String
+  description  String
+  requirements String?
+  status       String   @default("OPEN") // OPEN, CLOSED
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model Mentor {
+  id          String   @id @default(cuid())
+  name        String
+  title       String
+  company     String?
+  bio         String?
+  expertise   String?
+  linkedinUrl String?
+  imageUrl    String?
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model SpeakerOpportunity {
+  id          String    @id @default(cuid())
+  title       String
+  eventName   String
+  date        DateTime?
+  description String
+  status      String    @default("OPEN") // OPEN, CLOSED
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}
+
+model SponsorshipPackage {
+  id          String   @id @default(cuid())
+  name        String
+  price       Float?
+  description String
+  benefits    String?
+  isAvailable Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model MentorshipApplication {
+  id                String   @id @default(cuid())
+  name              String
+  contact           String
+  email             String
+  roleType          String   // MENTOR, MENTEE, VOLUNTEER
+  cvUrl             String?
+  expertise         String
+  yearsOfExperience String
+  hasPMIId          Boolean  @default(false)
+  PMIId             String?
+  status            String   @default("PENDING") // PENDING, ACCEPTED, REJECTED
+  adminNotes        String?
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+}
+
+
+model CourseEnrollment {
+  id               String   @id @default(cuid())
+  name             String
+  email            String
+  contact          String
+  courseId         String
+  course           Course   @relation(fields: [courseId], references: [id])
+  paymentMethod    String   // ESEWA, QR
+  paymentReference String?
+  status           String   @default("PENDING") // PENDING, APPROVED, DENIED
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+}
+
+model PaymentSettings {
+  id              String   @id @default(cuid())
+  esewaActive     Boolean  @default(false)
+  esewaMerchantId String?
+  esewaSecretKey  String?
+  qrActive        Boolean  @default(false)
+  qrImageUrl      String?
+  updatedAt       DateTime @updatedAt
+}
+
+model HeroSettings {
+  id        String   @id @default("singleton")
+  imageUrls String[]
+  updatedAt DateTime @updatedAt
+}

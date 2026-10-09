@@ -1,0 +1,81 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-PMIbd-dark: #200f3b;
+  --color-PMIbd-navy: #230a49;
+  --color-PMIbd-purple: #4f17a8;
+  --color-PMIbd-deep: #100522;
+  --color-PMIbd-violet: #2a0c5a;
+  --color-PMIbd-mid: #5d5171;
+  --color-PMIbd-light: #a78bfa;
+  --color-PMIbd-orange: #ff6f00;
+  --color-PMIbd-green: #45c580;
+  --color-PMIbd-cyan: #38bef4;
+  --color-PMIbd-teal: #05c0e1;
+  --color-PMIbd-page-bg: #f8f5f0;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+@layer base {
+  p {
+    font-size: 1.125rem;
+    line-height: 1.75rem;
+    text-align: justify;
+    text-justify: inter-word;
+    hyphens: auto;
+  }
+  h1 {
+    font-size: 2.5rem;
+    line-height: 1.2;
+  }
+  h2 {
+    font-size: 2rem;
+    line-height: 1.3;
+  }
+  h3 {
+    font-size: 1.5rem;
+    line-height: 1.4;
+  }
+  h4 {
+    font-size: 1.25rem;
+    line-height: 1.5;
+  }
+  h5,
+  h6 {
+    font-size: 1.125rem;
+    line-height: 1.5;
+  }
+}
+html {
+  scroll-behavior: smooth;
+}
+
+@media (max-width: 640px) {
+  body {
+    overflow-x: hidden;
+  }
+
+  p {
+    font-size: 1rem;
+    line-height: 1.6rem;
+  }
+  h1 { font-size: 2rem; }
+  h2 { font-size: 1.65rem; }
+  h3 { font-size: 1.3rem; }
+}
