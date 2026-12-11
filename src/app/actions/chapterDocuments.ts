@@ -7,6 +7,7 @@ import { revalidatePath } from "next/cache";
 import { createClient } from "@supabase/supabase-js";
 import { prisma } from "@/lib/prisma";
 import { archiveBeforeDelete } from "@/lib/recycleBin";
+import { ensureChapterDocumentTable } from "@/lib/ensureChapterDocumentTable";
 
 // Chapter By Laws documents: PDF and Word files uploaded from the admin panel
 // and listed publicly on /chapter-bylaws.
@@ -59,6 +60,7 @@ function revalidateDocumentPages() {
 
 export async function getChapterDocuments() {
   try {
+    await ensureChapterDocumentTable();
     const documents = await prisma.chapterDocument.findMany({ orderBy: { createdAt: "desc" } });
     return { documents };
   } catch (error) {
@@ -116,6 +118,7 @@ export async function saveChapterDocument(data: {
       data: { publicUrl },
     } = supabase.storage.from(BUCKET).getPublicUrl(data.path);
 
+    await ensureChapterDocumentTable();
     await prisma.chapterDocument.create({
       data: {
         title: data.title.trim() || path.basename(data.fileName, path.extname(data.fileName)),
@@ -148,6 +151,7 @@ export async function uploadChapterDocumentLocally(formData: FormData) {
     await fs.mkdir(dir, { recursive: true });
     await fs.writeFile(path.join(dir, filename), Buffer.from(await file.arrayBuffer()));
 
+    await ensureChapterDocumentTable();
     await prisma.chapterDocument.create({
       data: {
         title: title || path.basename(file.name, path.extname(file.name)),
