@@ -1,5 +1,5 @@
 import { FileText, Download, Eye, ScrollText } from "lucide-react";
-import { prisma } from "@/lib/prisma";
+import { getChapterDocuments } from "@/app/actions/chapterDocuments";
 import { downloadUrl, fileLabel, formatFileSize, viewUrl } from "@/lib/chapterDocuments";
 
 export const revalidate = 0;
@@ -10,7 +10,8 @@ export const metadata = {
 };
 
 export default async function ChapterBylawsPage() {
-  const documents = await prisma.chapterDocument.findMany({ orderBy: { createdAt: "desc" } });
+  // Falls back to an empty list if the database is unavailable, so the page never errors.
+  const { documents } = await getChapterDocuments();
 
   return (
     <div className="min-h-screen bg-gray-50 font-sans text-[#111111] selection:bg-[#4f17a8] selection:text-white">
