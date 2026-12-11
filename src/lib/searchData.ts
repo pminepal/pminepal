@@ -51,6 +51,7 @@ const allSearchablePages = [
   },
   { title: "Courses", path: "/courses", category: "PAGE", snippet: "Browse project management courses, pricing, instructors, duration, and enrolment options." },
   { title: "Media Gallery", path: "/gallery", category: "PAGE", snippet: "Explore photos and YouTube videos from PMI Nepal events, workshops, networking sessions, and community gatherings." },
+  { title: "Chapter By Laws", path: "/chapter-bylaws", category: "PAGE", snippet: "Read and download the PMI Nepal Chapter by laws and governing documents (PDF and Word)." },
   { title: "Contact PMI Nepal", path: "/contact", category: "PAGE", snippet: "Get in touch with PMI Nepal Chapter in Kathmandu for questions, partnerships, and support." },
   { title: "News and Updates", path: "/news", category: "PAGE", snippet: "Read the latest PMI Nepal Chapter news, announcements, insights, and community updates." },
   { title: "Past Events", path: "/past-events", category: "PAGE", snippet: "Review past PMI Nepal events, programs, workshops, and chapter activities." },

@@ -31,6 +31,7 @@ export async function restoreRecycleBinItem(id: string) {
     SpeakerOpportunity: ["/admin/dashboard/speakers", "/speaker-opportunities", "/"],
     SponsorshipPackage: ["/admin/dashboard/sponsorships", "/sponsorship", "/"],
     GalleryImage: ["/admin/dashboard/gallery", "/gallery", "/"],
+    ChapterDocument: ["/admin/dashboard/bylaws", "/chapter-bylaws"],
     ContactMessage: ["/admin/dashboard/contacts"],
     SurveyResponse: ["/admin/dashboard/surveys"],
     SurveyField: ["/admin/dashboard/surveys", "/survey"],
