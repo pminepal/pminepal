@@ -83,6 +83,16 @@ model GalleryImage {
   createdAt DateTime @default(now())
 }
 
+model ChapterDocument {
+  id        String   @id @default(cuid())
+  title     String
+  url       String
+  fileName  String
+  fileType  String
+  fileSize  Int      @default(0)
+  createdAt DateTime @default(now())
+}
+
 model ContactMessage {
   id        String   @id @default(cuid())
   name      String

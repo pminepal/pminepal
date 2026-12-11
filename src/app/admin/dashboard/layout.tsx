@@ -20,6 +20,7 @@ import {
     Settings,
   ChevronRight,
   Newspaper,
+  FileText,
   Briefcase,
   UserPlus,
   Mic,
@@ -130,6 +131,7 @@ export default function DashboardLayout({
       icon: Handshake,
     },*/
     { label: "Media", href: "/admin/dashboard/gallery", icon: ImageIcon },
+    { label: "Chapter By Laws", href: "/admin/dashboard/bylaws", icon: FileText },
     {
       label: "Contacts",
       href: "/admin/dashboard/contacts",

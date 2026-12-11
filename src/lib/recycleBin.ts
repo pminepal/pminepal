@@ -21,6 +21,7 @@ export const recycleModels: Record<string, any> = {
   SpeakerOpportunity: prisma.speakerOpportunity,
   SponsorshipPackage: prisma.sponsorshipPackage,
   GalleryImage: prisma.galleryImage,
+  ChapterDocument: prisma.chapterDocument,
   ContactMessage: prisma.contactMessage,
   SurveyResponse: prisma.surveyResponse,
   SurveyField: prisma.surveyField,

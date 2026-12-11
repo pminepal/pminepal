@@ -195,6 +195,14 @@ export function Footer() {
               </li>
               <li>
                 <Link
+                  href="/chapter-bylaws"
+                  className="hover:text-[#F37021] transition-colors"
+                >
+                  Chapter By Laws
+                </Link>
+              </li>
+              <li>
+                <Link
                   href="/mentorship"
                   className="hover:text-[#F37021] transition-colors"
                 >
