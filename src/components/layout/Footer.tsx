@@ -4,12 +4,6 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 
-// Bill reimbursement claim form (Google Apps Script web app). Link to the
-// form's start page only, never to a specific claim (no `rid=`), so no
-// claim reference is published on the site.
-const CLAIM_FORM_URL =
-  "https://script.google.com/macros/s/AKfycby2gA23XNHo39mxbUTuBEG3gFJyEdDau3S74o8DAzc8PBlGFE4-2U-FLvqpmzHxrg4D/exec";
-
 export function Footer() {
   const pathname = usePathname();
 
@@ -217,7 +211,7 @@ export function Footer() {
               </li>
               <li>
                 <a
-                  href={CLAIM_FORM_URL}
+                  href="/claim"
                   target="_blank"
                   rel="noopener noreferrer"
                   referrerPolicy="no-referrer"
