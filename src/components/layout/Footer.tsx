@@ -209,6 +209,17 @@ export function Footer() {
                   Become a Mentor
                 </Link>
               </li>
+              <li>
+                <a
+                  href="/claim"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  referrerPolicy="no-referrer"
+                  className="hover:text-[#F37021] transition-colors"
+                >
+                  Submit a Claim
+                </a>
+              </li>
             </ul>
           </div>
 
